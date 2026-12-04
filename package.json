@@ -1,0 +1,15 @@
+{
+  "name": "shopeasy-devops",
+  "version": "1.0.0",
+  "description": "ShopEasy: a small Node.js shop app deployed on AWS with Docker, ECR Public, k3s Kubernetes, CodePipeline, CloudWatch, Prometheus, Grafana and Lambda",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Palak More",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "prom-client": "^15.1.3"
+  }
+}

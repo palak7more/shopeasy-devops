@@ -1,0 +1,13 @@
+# k3s has a built-in free load balancer (ServiceLB).
+# It opens port 80 on the EC2 server and spreads requests across the pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shopeasy-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: shopeasy
+  ports:
+    - port: 80
+      targetPort: 3000

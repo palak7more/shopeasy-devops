@@ -1,0 +1,10 @@
+#!/bin/bash
+# Git pre-commit hook (Lab 1): blocks commits of .sh scripts that are not executable.
+# Install it with:  cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+for file in $(git diff --cached --name-only --diff-filter=ACM); do
+  if [[ "$file" == *.sh && ! -x "$file" ]]; then
+    echo "$file is a shell script but not executable. Run: chmod +x $file"
+    exit 1
+  fi
+done

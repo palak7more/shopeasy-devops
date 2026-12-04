@@ -1,0 +1,8 @@
+node_modules
+.git
+k8s
+scripts
+monitoring
+lambda
+*.md
+*.pem

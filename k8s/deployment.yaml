@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopeasy
+  labels:
+    app: shopeasy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shopeasy
+  template:
+    metadata:
+      labels:
+        app: shopeasy
+    spec:
+      # Login for the private ECR repository (created and refreshed by shopeasy-deploy)
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: shopeasy
+          # Replace YOUR_ECR_REPO_URI with your ECR repository URI (see README)
+          image: YOUR_ECR_REPO_URI:v1
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20

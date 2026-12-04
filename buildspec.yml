@@ -1,0 +1,31 @@
+version: 0.2
+
+# CodeBuild steps: build the Docker image, push it to private Amazon ECR,
+# update the app on the k3s server, and write a log line to CloudWatch.
+
+env:
+  variables:
+    REGION: ap-southeast-2
+    REPO_NAME: shopeasy
+
+phases:
+  pre_build:
+    commands:
+      - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - REGISTRY=$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com
+      - REPO_URI=$REGISTRY/$REPO_NAME
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - IMAGE_TAG=${IMAGE_TAG:-build-$CODEBUILD_BUILD_NUMBER}
+      - echo "Image will be $REPO_URI:$IMAGE_TAG"
+      - aws ecr get-login-password --region $REGION | docker login --username AWS --password-stdin $REGISTRY
+  build:
+    on-failure: ABORT
+    commands:
+      - echo Build started on `date`
+      - docker build --build-arg APP_VERSION=$IMAGE_TAG -t $REPO_URI:$IMAGE_TAG .
+      - docker push $REPO_URI:$IMAGE_TAG
+  post_build:
+    commands:
+      - bash scripts/deploy-k3s.sh $REPO_URI:$IMAGE_TAG
+      - bash scripts/log-deploy.sh $IMAGE_TAG
+      - echo Deployment complete on `date`

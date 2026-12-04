@@ -1,0 +1,4 @@
+node_modules/
+*.pem
+.env
+__pycache__/
