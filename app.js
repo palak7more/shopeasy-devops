@@ -20,7 +20,7 @@ app.use((req, res, next) => {
 
 // ---------- Pages ----------
 app.get('/', (req, res) => {
-  res.send(`<h1>Welcome to ShopEasy!</h1>
+  res.send(`<h1>Welcome to ShopEasy - deployed by CI/CD!</h1>
 <p>Version: ${VERSION}</p>
 <p><a href="/products">Products</a> | <a href="/billing">Billing</a></p>`);
 });
