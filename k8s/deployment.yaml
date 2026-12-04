@@ -19,8 +19,8 @@ spec:
         - name: ecr-secret
       containers:
         - name: shopeasy
-          # Replace YOUR_ECR_REPO_URI with your ECR repository URI (see README)
-          image: YOUR_ECR_REPO_URI:v1
+          # Replace 011154879223.dkr.ecr.ap-southeast-2.amazonaws.com/shopeasy with your ECR repository URI (see README)
+          image: 011154879223.dkr.ecr.ap-southeast-2.amazonaws.com/shopeasy:v1
           ports:
             - containerPort: 3000
           resources:
